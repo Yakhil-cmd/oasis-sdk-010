@@ -1,0 +1,36 @@
+name: release-rofl-scheduler
+
+on:
+  push:
+    tags:
+      - "rofl-scheduler/v[0-9]+.[0-9]+*"
+
+permissions:
+  contents: write
+
+jobs:
+  release-rofl-scheduler:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Oasis CLI
+        uses: oasisprotocol/setup-cli-action@0.0.2
+        with:
+          version: '0.17.1'
+
+      - name: Build rofl-scheduler for Testnet
+        working-directory: rofl-scheduler
+        run: oasis rofl build --deployment testnet --offline --verify
+
+      - name: Build rofl-scheduler for Mainnet
+        working-directory: rofl-scheduler
+        run: oasis rofl build --deployment mainnet --offline --verify
+
+      - name: Publish the release
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: rofl-scheduler/rofl-scheduler.testnet.orc,rofl-scheduler/rofl-scheduler.mainnet.orc
+          token: ${{ secrets.GITHUB_TOKEN }}
+          artifactErrorsFailBuild: true
