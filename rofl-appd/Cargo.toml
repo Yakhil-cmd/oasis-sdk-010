@@ -17,11 +17,11 @@ rocket = { git = "https://github.com/rwf2/Rocket", rev = "28891e8072136f4641a33f
     "json",
 ] }
 serde = { version = "1.0", features = ["derive"] }
-serde_with = { version = "3.12.0", features = ["hex"] }
+serde_with = { version = "3.19.0", features = ["hex"] }
 hex = "0.4"
 sp800-185 = "0.2.0"
-thiserror = "1.0"
-tokio = { version = "1.38", features = [
+thiserror = "2.0"
+tokio = { version = "1.52", features = [
     "rt",
     "rt-multi-thread",
     "sync",
